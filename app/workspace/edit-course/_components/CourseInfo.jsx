@@ -2,12 +2,19 @@ import { Button } from "@/components/ui/button";
 import axios from "axios";
 import { Book, Clock, Loader2, Settings, TrendingUp } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React from "react";
+import { toast } from "sonner";
 
 const CourseInfo = ({ course }) => {
   const courseLayout = course?.courseJson?.course;
+  const totalDuration = course?.courseJson?.course.chapters.reduce((total, chapter) => {
+  const hours = parseInt(chapter.duration);
+  return total + hours;
+}, 0);
 
   const [loading, setLoading] = React.useState(false);
+  const router = useRouter();
   const generateCourseContent = async () => {
     setLoading(true);
     try {
@@ -16,10 +23,12 @@ const CourseInfo = ({ course }) => {
         courseJson: courseLayout,
         courseTitle: courseLayout?.name,
       });
-
+      router.replace('/workspace');
       console.log(result.data);
+      toast.success("Course generated successfully!");
     } catch (error) {
       console.error(error);
+      toast.error("Server side error , Try Again!");
     } finally {
       setLoading(false);
     }
@@ -37,7 +46,7 @@ const CourseInfo = ({ course }) => {
             <Clock className="text-blue-500" />
             <section>
               <h2 className="font-bold">Duration</h2>
-              <h2>2 Hours</h2>
+              <h2>{totalDuration} Hours</h2>
             </section>
           </div>
           <div className="flex gap-5 items-center p-3 rounded-lg shadow-sm ">
