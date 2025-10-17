@@ -32,7 +32,7 @@ function EnrollCourseCard({ course, enrollCourse }) {
             Progress <span>{calculatePerProgress()}%</span>
           </h2>
           <Progress value={calculatePerProgress()} />
-          <Link href={"/workspace/course/" + course?.cid}>
+          <Link href={"/workspace/view-course/" + course?.cid}>
             <Button className={"w-full mt-3"}>
               <PlayCircle /> Continue Learning
             </Button>
