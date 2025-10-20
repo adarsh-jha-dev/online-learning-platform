@@ -48,6 +48,11 @@ const AddNewCourseDialog = ({ children }) => {
       const result = await axios.post("/api/generate-course-layout", {
         ...formData,
       });
+
+      if(result.data.resp == 'limit exceed'){
+          toast.warning('please subscribe to plan!')
+          router.push('/workspace/billing');
+      }
       router.push("/workspace/edit-course/" + result.data.cid);
     } catch (error) {
       console.log(error);

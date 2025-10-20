@@ -26,7 +26,8 @@ export const ai = new GoogleGenAI({
 export async function POST(req) {
   const formData = await req.json();
   const user = currentUser();
-
+  //const {has } = await auth()
+  const hasPremiumAccess = has({ plan: "starter" });
   const config = {
     responseModalities: ["TEXT"],
   };
@@ -41,6 +42,15 @@ export async function POST(req) {
       ],
     },
   ];
+// if user already created any course?
+if(!hasPremiumAccess){
+    const result =await db.select().from(coursesTable)
+      .where(eq(coursesTable.userEmail,user?.primaryEmailAddress.emailAddress));
+
+    if(result?.length >=1){
+        return NextResponse.json({'resp': 'limit exceed'})
+    }
+}
 
   const response = await ai.models.generateContent({
     model,
