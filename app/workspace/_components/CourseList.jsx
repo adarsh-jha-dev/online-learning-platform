@@ -32,7 +32,7 @@ const CourseList = ({ onEnrollmentChange }) => {
 
   return (
     <div className="mt-10">
-      <h2 className="font-bold text-xl mb-2">Course List</h2>
+      <h2 className="font-bold text-xl text-gray-100 mb-2">Course List</h2>
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 mt-2">

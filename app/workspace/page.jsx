@@ -12,7 +12,7 @@ const Workspace = () => {
   };
 
   return (
-    <div>
+    <div className="bg-gray-700">
       <WelcomeBanner />
       <EnrollCourseList key={`enroll-${refreshKey}`} />
       <CourseList

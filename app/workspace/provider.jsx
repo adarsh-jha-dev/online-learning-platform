@@ -9,7 +9,7 @@ const WorkspaceProvider = ({ children }) => {
       <AppSidebar />
       <div className="w-full">
         <AppHeader />
-        <div className="p-10">{children}</div>
+        <div className="p-10 bg-gray-700">{children}</div>
       </div>
     </SidebarProvider>
   );

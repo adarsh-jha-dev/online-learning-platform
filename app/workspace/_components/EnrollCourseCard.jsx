@@ -14,7 +14,7 @@ function EnrollCourseCard({ course, enrollCourse }) {
     );
   };
   return (
-    <div className="shodow rounded-2xl">
+    <div className="shadow rounded-2xl border-2 border-black bg-gray-200 transform transition-all duration-300 hover:border-purple-600">
       {course && course.bannerImageUrl ? (
         <Image
           src={course?.bannerImageUrl}
@@ -34,7 +34,7 @@ function EnrollCourseCard({ course, enrollCourse }) {
       )}
       <div className="p-3 flex flex-col gap-3">
         <h2 className="font-bold text-lg">{courseJson?.name}</h2>
-        <p className=" line-clamp-3 text-sm text-gray-400">
+        <p className=" line-clamp-3 text-sm text-gray-500">
           {courseJson?.description}
         </p>
         <div className="">
