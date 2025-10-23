@@ -44,7 +44,6 @@ export default function ChapterContent({ courseInfo, refreshData }) {
     setLoading(false);
   };
 
-
   const markChapterAsInComplete = async () => {
     setLoading(true);
     const completedChap = completedChapters.filter(
@@ -63,7 +62,6 @@ export default function ChapterContent({ courseInfo, refreshData }) {
     setLoading(false);
   };
 
-
   return (
     <div className="p-10 w-full">
       <div className="flex justify-between items-center">
@@ -73,16 +71,26 @@ export default function ChapterContent({ courseInfo, refreshData }) {
           </h2>
         )}
         {!completedChapters?.includes(selectedChapterIndex) ? (
-          <Button onClick={() => markChapterAsComplete()}
-          
-          disabled={loading}>
+          <Button
+            onClick={() => markChapterAsComplete()}
+            className={"cursor-pointer"}
+            disabled={loading}
+          >
             {" "}
-             {loading? <Loader2Icon className="animate-spin"/> : <CheckCircle />} Mark as complete
+            {loading ? (
+              <Loader2Icon className="animate-spin" />
+            ) : (
+              <CheckCircle />
+            )}{" "}
+            Mark as complete
           </Button>
         ) : (
-          <Button onClick={() => markChapterAsInComplete()}
-          disabled={loading}>
-               {loading? <Loader2Icon className="animate-spin"/> :<X />}
+          <Button
+            onClick={() => markChapterAsInComplete()}
+            className={"cursor-pointer"}
+            disabled={loading}
+          >
+            {loading ? <Loader2Icon className="animate-spin" /> : <X />}
             Mark Incomplete
           </Button>
         )}

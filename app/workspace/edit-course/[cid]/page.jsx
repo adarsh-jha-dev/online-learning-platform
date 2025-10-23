@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import CourseInfo from "../_components/CourseInfo";
 import ChapterTopicList from "../_components/ChapterTopicList";
 
-const EditCourse = ({ viewCourse=false }) => {
+const EditCourse = ({ viewCourse = false }) => {
   const { cid } = useParams();
   const [loading, setLoading] = useState(false);
   const [course, setCourse] = useState();
@@ -28,8 +28,8 @@ const EditCourse = ({ viewCourse=false }) => {
 
   return (
     <div>
-      <CourseInfo course={course} viewCourse={viewCourse} />
-      <ChapterTopicList course={course} />
+      <CourseInfo course={course} viewCourse={viewCourse} isLoading={loading} />
+      <ChapterTopicList course={course} isLoading={loading} />
     </div>
   );
 };

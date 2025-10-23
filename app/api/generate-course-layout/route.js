@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { db } from "@/config/db";
 import { coursesTable } from "@/config/schema";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { v4 as uuidv4 } from "uuid";
 import { NextResponse } from "next/server";
 import axios from "axios";
@@ -26,7 +26,7 @@ export const ai = new GoogleGenAI({
 export async function POST(req) {
   const formData = await req.json();
   const user = currentUser();
-  //const {has } = await auth()
+  const { has } = await auth();
   const hasPremiumAccess = has({ plan: "starter" });
   const config = {
     responseModalities: ["TEXT"],
@@ -42,15 +42,19 @@ export async function POST(req) {
       ],
     },
   ];
-// if user already created any course?
-if(!hasPremiumAccess){
-    const result =await db.select().from(coursesTable)
-      .where(eq(coursesTable.userEmail,user?.primaryEmailAddress.emailAddress));
 
-    if(result?.length >=1){
-        return NextResponse.json({'resp': 'limit exceed'})
+  if (!hasPremiumAccess) {
+    const result = await db
+      .select()
+      .from(coursesTable)
+      .where(
+        eq(coursesTable.userEmail, user?.primaryEmailAddress.emailAddress)
+      );
+
+    if (result?.length >= 3) {
+      return NextResponse.json({ resp: "limit exceed" });
     }
-}
+  }
 
   const response = await ai.models.generateContent({
     model,

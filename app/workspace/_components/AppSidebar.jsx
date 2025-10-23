@@ -81,7 +81,7 @@ const AppSidebar = () => {
                     <Link
                       href={item.path}
                       className={`text-[17px] ${
-                        path.includes(item.path) && "text-primary bg-purple-50"
+                        path.endsWith(item.path) && "text-primary bg-purple-50"
                       }`}
                     >
                       <item.icon className="h-7 w-7" />

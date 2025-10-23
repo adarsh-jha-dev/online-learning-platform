@@ -23,9 +23,11 @@ import { Loader2Icon, Sparkle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 const AddNewCourseDialog = ({ children }) => {
   const router = useRouter();
+  const [open, setOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -49,22 +51,34 @@ const AddNewCourseDialog = ({ children }) => {
         ...formData,
       });
 
-      if(result.data.resp == 'limit exceed'){
-          toast.warning('please subscribe to plan!')
-          router.push('/workspace/billing');
+      if (result.data.resp == "limit exceed") {
+        toast.warning("please subscribe to plan!");
+        router.push("/workspace/billing");
+        return;
       }
+
+      setOpen(false);
+
+      setFormData({
+        name: "",
+        description: "",
+        noOfChapters: 1,
+        includeVideo: false,
+        level: "beginner",
+        category: "",
+      });
+
       router.push("/workspace/edit-course/" + result.data.cid);
     } catch (error) {
       console.log(error);
+      toast.error("Failed to generate course");
     } finally {
       setLoading(false);
     }
-
-    console.log(result.data);
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
@@ -77,6 +91,7 @@ const AddNewCourseDialog = ({ children }) => {
                 <Label className="text-sm font-medium">Course Name</Label>
                 <Input
                   placeholder="e.g., Introduction to Web Development"
+                  value={formData.name}
                   onChange={(e) => handleInputChange("name", e.target.value)}
                   className="h-10"
                 />
@@ -88,6 +103,7 @@ const AddNewCourseDialog = ({ children }) => {
                 </Label>
                 <Textarea
                   placeholder="Describe what students will learn in this course..."
+                  value={formData.description}
                   onChange={(e) =>
                     handleInputChange("description", e.target.value)
                   }
@@ -105,7 +121,7 @@ const AddNewCourseDialog = ({ children }) => {
                     type="number"
                     min="1"
                     max="50"
-                    defaultValue="1"
+                    value={formData.noOfChapters}
                     onChange={(e) =>
                       handleInputChange("noOfChapters", e.target.value)
                     }
@@ -118,7 +134,7 @@ const AddNewCourseDialog = ({ children }) => {
                     Difficulty Level
                   </Label>
                   <Select
-                    defaultValue="beginner"
+                    value={formData.level}
                     onValueChange={(value) => handleInputChange("level", value)}
                   >
                     <SelectTrigger className="h-10">
@@ -137,6 +153,7 @@ const AddNewCourseDialog = ({ children }) => {
                 <Label className="text-sm font-medium">Category</Label>
                 <Input
                   placeholder="e.g., Programming, Design, Marketing"
+                  value={formData.category}
                   onChange={(e) =>
                     handleInputChange("category", e.target.value)
                   }
@@ -154,6 +171,7 @@ const AddNewCourseDialog = ({ children }) => {
                   </p>
                 </div>
                 <Switch
+                  checked={formData.includeVideo}
                   onCheckedChange={(checked) =>
                     handleInputChange("includeVideo", checked)
                   }
