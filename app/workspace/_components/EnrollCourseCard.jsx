@@ -15,13 +15,23 @@ function EnrollCourseCard({ course, enrollCourse }) {
   };
   return (
     <div className="shodow rounded-2xl">
-      <Image
-        src={course?.bannerImageUrl}
-        alt={course?.name}
-        width={400}
-        height={300}
-        className="w-full aspect-video rounded-t-xl object-cover"
-      />
+      {course && course.bannerImageUrl ? (
+        <Image
+          src={course?.bannerImageUrl}
+          alt="banner-image"
+          width={400}
+          height={240}
+          className="w-full aspect-video rounded-t-xl object-cover"
+        />
+      ) : (
+        <Image
+          src={"/default-course-placeholder.png"}
+          alt="banner-image"
+          width={400}
+          height={240}
+          className="w-full aspect-video rounded-t-xl object-cover"
+        />
+      )}
       <div className="p-3 flex flex-col gap-3">
         <h2 className="font-bold text-lg">{courseJson?.name}</h2>
         <p className=" line-clamp-3 text-sm text-gray-400">
@@ -33,7 +43,7 @@ function EnrollCourseCard({ course, enrollCourse }) {
           </h2>
           <Progress value={calculatePerProgress()} />
           <Link href={"/workspace/view-course/" + course?.cid}>
-            <Button className={"w-full mt-3"}>
+            <Button className={"w-full mt-3 cursor-pointer"}>
               <PlayCircle /> Continue Learning
             </Button>
           </Link>
