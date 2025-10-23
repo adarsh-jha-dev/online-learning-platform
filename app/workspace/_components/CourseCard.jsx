@@ -37,7 +37,7 @@ const CourseCard = ({ course, onEnrollmentChange }) => {
   };
 
   return (
-    <div className="shadow rounded-2xl overflow-hidden flex flex-col h-full">
+    <div className="shadow rounded-2xl overflow-hidden flex flex-col h-full border-2 border-black bg-gray-200 transform transition-all duration-300 hover:border-purple-600">
       <div className="relative w-full aspect-video">
         {!imageLoaded && (
           <Image
@@ -61,7 +61,7 @@ const CourseCard = ({ course, onEnrollmentChange }) => {
 
       <div className="p-3 flex flex-col gap-3 flex-1">
         <h2 className="font-bold text-lg">{courseJson?.name}</h2>
-        <p className="line-clamp-3 text-sm text-gray-400">
+        <p className="line-clamp-3 text-sm text-gray-500">
           {courseJson?.description}
         </p>
         <div className="flex justify-between items-center mt-auto">
@@ -73,7 +73,7 @@ const CourseCard = ({ course, onEnrollmentChange }) => {
           {course?.courseContent && Object.keys(course.courseContent).length ? (
             <Button
               size="sm"
-              className="cursor-pointer"
+              className="cursor-pointer hover:bg-purple-700"
               onClick={onEnrollCourse}
               disabled={loading}
             >
@@ -86,7 +86,7 @@ const CourseCard = ({ course, onEnrollmentChange }) => {
             </Button>
           ) : (
             <Link href={`/workspace/edit-course/${course?.cid}`}>
-              <Button size="sm" className="cursor-pointer" variant="outline">
+              <Button size="sm" className="cursor-pointer hover:bg-gray-300" variant="outline">
                 <Settings />
                 Generate Course
               </Button>

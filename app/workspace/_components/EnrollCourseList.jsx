@@ -31,7 +31,7 @@ function EnrollCourseList() {
   if (loading) {
     return (
       <div className="mt-3">
-        <h2 className="font-bold text-xl mb-2">
+        <h2 className="font-bold text-gray-100 text-xl mb-2">
           Continue Learning your courses
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -72,7 +72,7 @@ function EnrollCourseList() {
 
   return (
     <div className="mt-3">
-      <h2 className="font-bold text-xl mb-2">Continue Learning your courses</h2>
+      <h2 className="font-bold text-xl text-gray-100 mb-2">Continue Learning your courses</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4">
         {enrolledCourseList?.map((course, index) => (
           <EnrollCourseCard

@@ -64,7 +64,7 @@ function Explore() {
 
   return (
     <div>
-      <h2 className="font-bold text-3xl mb-6">Explore More Courses</h2>
+      <h2 className="font-bold text-3xl text-gray-100 mb-6">Explore All Courses</h2>
 
       <div className="flex gap-3 max-w-md mb-6">
         <div className="relative flex-1">
