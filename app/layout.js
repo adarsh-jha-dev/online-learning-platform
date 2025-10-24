@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Learn AI",
+  title: "Learn AI - Online Learning Platform",
   description: "An AI-powered learning platform",
 };
 
