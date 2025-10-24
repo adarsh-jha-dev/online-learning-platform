@@ -27,9 +27,15 @@ const EditCourse = ({ viewCourse = false }) => {
   };
 
   return (
-    <div>
-      <CourseInfo course={course} viewCourse={viewCourse} isLoading={loading} />
-      <ChapterTopicList course={course} isLoading={loading} />
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-6">
+      <div className="max-w-7xl mx-auto space-y-8">
+        <CourseInfo
+          course={course}
+          viewCourse={viewCourse}
+          isLoading={loading}
+        />
+        <ChapterTopicList course={course} isLoading={loading} />
+      </div>
     </div>
   );
 };
