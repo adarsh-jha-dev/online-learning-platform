@@ -41,21 +41,11 @@
 //   );
 // }
 
-
-
-
-
 "use client";
 
 import React from "react";
 
-import {
-  BookOpen,
-  Zap,
-  BarChart2,
-  Youtube,
-  Brain,
-} from "lucide-react";
+import { BookOpen, Zap, BarChart2, Youtube, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { UserButton, useAuth } from "@clerk/nextjs";
@@ -66,7 +56,6 @@ export default function LandingPage() {
 
   return (
     <div className="bg-gray-900 text-white min-h-screen font-sans">
-
       <nav className="sticky top-0 bg-gray-900 bg-opacity-80 backdrop-blur-md z-50 border-b border-gray-700">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
@@ -86,7 +75,6 @@ export default function LandingPage() {
 
             {userId && <UserButton afterSignOutUrl="/" />}
           </div>
-
         </div>
       </nav>
 
@@ -106,7 +94,7 @@ export default function LandingPage() {
           className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-1 px-10 rounded-full text-lg transition duration-300 shadow-lg transform hover:scale-105 cursor-pointer hover:shadow-xl"
         >
           <Link href="/workspace/my-learning">
-          {userId ? "Continue Learning" : "Start Building for Free"}
+            {userId ? "Continue Learning" : "Start Building for Free"}
           </Link>
         </Button>
       </header>
@@ -209,7 +197,9 @@ export default function LandingPage() {
             className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-1 px-10 rounded-full text-lg transition duration-300 shadow-lg transform hover:scale-105 cursor-pointer hover:shadow-xl"
           >
             <Link href="/workspace">
-            {userId ? "Create Course" : "Start for Free, No Credit Card Required"}
+              {userId
+                ? "Create Course"
+                : "Start for Free, No Credit Card Required"}
             </Link>
           </Button>
         </div>

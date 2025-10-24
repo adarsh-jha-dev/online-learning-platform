@@ -3,9 +3,8 @@ import EnrollCourseList from "../_components/EnrollCourseList";
 import WelcomeBanner from "../_components/WelcomeBanner";
 function MyLearning() {
   return (
-    <div className="bg-gray-700 h-screen">
+    <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 h-screen p-6">
       <WelcomeBanner />
-      {/* <h2 className="font-bold text-2xl mt-5">My Learning</h2> */}
       <EnrollCourseList />
     </div>
   );

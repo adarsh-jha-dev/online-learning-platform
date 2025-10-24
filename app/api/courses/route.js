@@ -20,13 +20,11 @@ export async function GET(req) {
     }
 
     return NextResponse.json(result[0]);
-  }
-  else{
+  } else {
     const result = await db
       .select()
       .from(coursesTable)
-      .where(eq(coursesTable.userEmail, user.primaryEmailAddress?.emailAddress))
       .orderBy(desc(coursesTable.id));
-      return NextResponse.json(result);
+    return NextResponse.json(result);
   }
 }

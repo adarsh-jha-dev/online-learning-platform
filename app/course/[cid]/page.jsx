@@ -21,13 +21,14 @@ export default function Course() {
     console.log(result.data);
     setCourseInfo(result.data);
   };
+
   return (
     <SelectedChapterIndexContext.Provider
       value={{ selectedChapterIndex, setSelectedChapterIndex }}
     >
-      <div>
+      <div className="h-screen flex flex-col bg-white">
         <AppHeader hideSidebar={true} />
-        <div className="flex gap-10">
+        <div className="flex flex-1 overflow-hidden">
           <ChapterListSideBar courseInfo={courseInfo} />
           <ChapterContent
             courseInfo={courseInfo}

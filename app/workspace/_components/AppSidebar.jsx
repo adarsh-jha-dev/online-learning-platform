@@ -41,11 +41,6 @@ const sidebarOptions = [
     icon: Compass,
     path: "/workspace/explore",
   },
-  // {
-  //   title: "AI Tools",
-  //   icon: PencilRulerIcon,
-  //   path: "/workspace/ai-tools",
-  // },
   {
     title: "Billing",
     icon: WalletCards,
@@ -62,34 +57,46 @@ const AppSidebar = () => {
   const path = usePathname();
 
   return (
-    <Sidebar>
-      <SidebarHeader className={"p-4 bg-gray-800 border-r border-gray-900"}>
-        {/* <Image src={"/logo.svg"} width={130} height={120} alt="Logo" /> */}
-        <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
-          LearnAI
-        </h1>
+    <Sidebar className="h-screen border-r border-gray-700/50">
+      <SidebarHeader className="p-5 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+        <Link href={"/"}>
+          <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600">
+            LearnAI
+          </h1>
+        </Link>
       </SidebarHeader>
-      <SidebarContent className={"bg-gray-800"}>
+
+      <SidebarContent className="bg-gradient-to-b from-gray-900 to-gray-800 px-3 py-4">
         <SidebarGroup>
           <AddNewCourseDialog>
-            <Button className={"cursor-pointer"}>Create New Course</Button>
+            <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold shadow-lg shadow-purple-500/30 transition-all duration-300 hover:shadow-purple-500/50 hover:scale-[1.02] cursor-pointer">
+              Create New Course
+            </Button>
           </AddNewCourseDialog>
         </SidebarGroup>
-        <SidebarGroup>
+
+        <SidebarGroup className="mt-6">
           <SidebarGroupContent>
-            <SidebarMenu className={"bg-gray-800"}>
+            <SidebarMenu className="space-y-2">
               {sidebarOptions.map((item, index) => (
                 <SidebarMenuItem key={index}>
-                  <SidebarMenuButton asChild className={"p-5"}>
+                  <SidebarMenuButton
+                    asChild
+                    className="p-0 hover:bg-transparent"
+                  >
                     <Link
                       href={item.path}
-                      className={`text-[17px] rounded-md transition-colors duration-200 ${
+                      className={`flex items-center gap-3 px-4 py-3 rounded-lg text-[15px] font-medium transition-all duration-200 ${
                         path.endsWith(item.path)
-                          ? "text-purple-700 bg-gray-100"
-                          : "text-white bg-transparent"
+                          ? "bg-gradient-to-r from-purple-600/20 to-pink-600/20 text-purple-300 border hover:text-white border-purple-500/30 shadow-lg shadow-purple-500/10"
+                          : "text-gray-400 hover:bg-purple-600/10 hover:text-white hover:shadow-md hover:shadow-purple-500/20  hover:border hover:border-purple-500/20"
                       }`}
                     >
-                      <item.icon className="h-7 w-7" />
+                      <item.icon
+                        className={`h-5 w-5 ${
+                          path.endsWith(item.path) ? "text-purple-300" : ""
+                        }`}
+                      />
                       <span>{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
@@ -99,7 +106,8 @@ const AppSidebar = () => {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter />
+
+      <SidebarFooter className="bg-gradient-to-t from-gray-900 to-gray-800 p-4" />
     </Sidebar>
   );
 };
