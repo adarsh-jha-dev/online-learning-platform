@@ -11,6 +11,7 @@ export default function Course() {
   const { cid } = useParams();
   const [courseInfo, setCourseInfo] = useState();
   const [selectedChapterIndex, setSelectedChapterIndex] = useState(0);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     getEnrolledCourseById();
@@ -24,11 +25,16 @@ export default function Course() {
 
   return (
     <SelectedChapterIndexContext.Provider
-      value={{ selectedChapterIndex, setSelectedChapterIndex }}
+      value={{
+        selectedChapterIndex,
+        setSelectedChapterIndex,
+        isSidebarOpen,
+        setIsSidebarOpen,
+      }}
     >
       <div className="h-screen flex flex-col bg-white">
         <AppHeader hideSidebar={true} />
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 overflow-hidden relative">
           <ChapterListSideBar courseInfo={courseInfo} />
           <ChapterContent
             courseInfo={courseInfo}
