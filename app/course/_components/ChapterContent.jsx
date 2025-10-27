@@ -9,6 +9,7 @@ import {
   X,
   PlayCircle,
   ArrowLeft,
+  Menu,
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import React, { useContext } from "react";
@@ -20,7 +21,7 @@ export default function ChapterContent({ courseInfo, refreshData }) {
   const router = useRouter();
   const enrollCourse = courseInfo?.enrollCourse;
   const courseContent = courseInfo?.courses?.courseContent;
-  const { selectedChapterIndex } =
+  const { selectedChapterIndex, isSidebarOpen, setIsSidebarOpen } =
     useContext(SelectedChapterIndexContext) || {};
 
   const currentChapter = Array.isArray(courseContent)
@@ -80,20 +81,42 @@ export default function ChapterContent({ courseInfo, refreshData }) {
 
   return (
     <div className="flex-1 bg-white overflow-y-auto">
-      <div className="max-w-5xl mx-auto p-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        {/* Mobile menu button */}
+        <div className="flex items-center gap-3 mb-4 lg:hidden">
+          <Button
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            variant="outline"
+            size="icon"
+            className="flex-shrink-0"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+          <Button
+            onClick={() => router.push("/workspace/explore")}
+            variant="ghost"
+            className="text-gray-600 hover:text-purple-600 hover:bg-purple-50 text-sm px-3"
+          >
+            <ArrowLeft className="h-4 w-4 mr-1" />
+            <span className="hidden sm:inline">Back to Explore</span>
+            <span className="sm:hidden">Back</span>
+          </Button>
+        </div>
+
         <Button
           onClick={() => router.push("/workspace/explore")}
           variant="ghost"
-          className="mb-6 text-gray-600 hover:text-purple-600 hover:bg-purple-50 cursor-pointer"
+          className="hidden lg:flex mb-6 text-gray-600 hover:text-purple-600 hover:bg-purple-50 cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Explore Courses
         </Button>
+
         {/* Chapter Header */}
-        <div className="flex justify-between items-start mb-8 pb-6 border-b border-gray-200">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-gray-200">
           <div className="flex-1">
             {chapterTitle && (
-              <h1 className="font-bold text-3xl text-gray-900 mb-2">
+              <h1 className="font-bold text-2xl sm:text-3xl text-gray-900 mb-2">
                 Chapter {(selectedChapterIndex ?? 0) + 1}: {chapterTitle}
               </h1>
             )}
@@ -108,7 +131,7 @@ export default function ChapterContent({ courseInfo, refreshData }) {
           {!isCompleted ? (
             <Button
               onClick={() => markChapterAsComplete()}
-              className="bg-green-600 hover:bg-green-700 text-white shadow-sm cursor-pointer"
+              className="bg-green-600 hover:bg-green-700 text-white shadow-sm cursor-pointer w-full sm:w-auto text-sm sm:text-base"
               disabled={loading}
             >
               {loading ? (
@@ -116,12 +139,13 @@ export default function ChapterContent({ courseInfo, refreshData }) {
               ) : (
                 <CheckCircle className="h-4 w-4 mr-2" />
               )}
-              Mark as Complete
+              <span className="hidden sm:inline">Mark as Complete</span>
+              <span className="sm:hidden">Complete</span>
             </Button>
           ) : (
             <Button
               onClick={() => markChapterAsInComplete()}
-              className="bg-gray-600 hover:bg-gray-700 text-white shadow-sm cursor-pointer"
+              className="bg-gray-600 hover:bg-gray-700 text-white shadow-sm cursor-pointer w-full sm:w-auto text-sm sm:text-base"
               disabled={loading}
             >
               {loading ? (
@@ -129,21 +153,22 @@ export default function ChapterContent({ courseInfo, refreshData }) {
               ) : (
                 <X className="h-4 w-4 mr-2" />
               )}
-              Mark Incomplete
+              <span className="hidden sm:inline">Mark Incomplete</span>
+              <span className="sm:hidden">Incomplete</span>
             </Button>
           )}
         </div>
 
         {/* Video Section */}
         {!!youtubeVideos?.length && (
-          <div className="mb-10">
+          <div className="mb-8 sm:mb-10">
             <div className="flex items-center gap-2 mb-4">
               <PlayCircle className="h-5 w-5 text-purple-600" />
-              <h2 className="font-bold text-xl text-gray-900">
+              <h2 className="font-bold text-lg sm:text-xl text-gray-900">
                 Related Videos
               </h2>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {youtubeVideos.slice(0, 3).map((video, index) => (
                 <div
                   key={video?.videoId || index}
@@ -157,7 +182,7 @@ export default function ChapterContent({ courseInfo, refreshData }) {
                     />
                   </div>
                   {video?.title && (
-                    <p className="text-sm text-gray-700 px-3 pb-3 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-gray-700 px-3 pb-3 line-clamp-2">
                       {video.title}
                     </p>
                   )}
@@ -168,18 +193,18 @@ export default function ChapterContent({ courseInfo, refreshData }) {
         )}
 
         {/* Topics Content */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {topics?.map((topic, index) => (
             <div
               key={index}
-              className="bg-gray-50 border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors duration-200"
+              className="bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-6 hover:border-gray-300 transition-colors duration-200"
             >
-              <h2 className="font-bold text-2xl text-purple-700 mb-4">
+              <h2 className="font-bold text-xl sm:text-2xl text-purple-700 mb-3 sm:mb-4">
                 {topic?.topic}
               </h2>
               <div
                 dangerouslySetInnerHTML={{ __html: topic?.content }}
-                className="prose prose-slate max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-purple-600 prose-strong:text-gray-900 prose-ul:text-gray-700 prose-ol:text-gray-700"
+                className="prose prose-sm sm:prose prose-slate max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-purple-600 prose-strong:text-gray-900 prose-ul:text-gray-700 prose-ol:text-gray-700"
                 style={{
                   lineHeight: "1.8",
                 }}
