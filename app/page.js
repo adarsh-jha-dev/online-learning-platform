@@ -194,12 +194,19 @@ export default function LandingPage() {
           <Button
             asChild
             size="lg"
-            className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-1 px-10 rounded-full text-lg transition duration-300 shadow-lg transform hover:scale-105 cursor-pointer hover:shadow-xl"
+            className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-1 px-6 md:px-10 rounded-full text-base md:text-lg transition duration-300 shadow-lg transform hover:scale-105 cursor-pointer hover:shadow-xl"
           >
             <Link href="/workspace">
-              {userId
-                ? "Create Course"
-                : "Start for Free, No Credit Card Required"}
+              {userId ? (
+                "Create Course"
+              ) : (
+                <>
+                  <span className="hidden sm:inline">
+                    Start for Free, No Credit Card Required
+                  </span>
+                  <span className="sm:hidden">Start for Free</span>
+                </>
+              )}
             </Link>
           </Button>
         </div>
