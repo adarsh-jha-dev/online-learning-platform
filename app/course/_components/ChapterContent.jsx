@@ -37,10 +37,10 @@ export default function ChapterContent({ courseInfo, refreshData }) {
 
   if (!courseContent) {
     return (
-      <div className="flex items-center justify-center h-screen w-full">
+      <div className="flex items-center justify-center h-screen w-full bg-gray-800">
         <div className="text-center">
-          <Loader2Icon className="h-8 w-8 animate-spin text-purple-600 mx-auto mb-3" />
-          <p className="text-gray-600">Loading content...</p>
+          <Loader2Icon className="h-8 w-8 animate-spin text-purple-400 mx-auto mb-3" />
+          <p className="text-gray-400">Loading content...</p>
         </div>
       </div>
     );
@@ -80,7 +80,7 @@ export default function ChapterContent({ courseInfo, refreshData }) {
   const isCompleted = completedChapters?.includes(selectedChapterIndex);
 
   return (
-    <div className="flex-1 bg-white overflow-y-auto">
+    <div className="flex-1 bg-gray-800 text-gray-300 overflow-y-auto">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {/* Mobile menu button */}
         <div className="flex items-center gap-3 mb-4 lg:hidden">
@@ -88,14 +88,14 @@ export default function ChapterContent({ courseInfo, refreshData }) {
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
             variant="outline"
             size="icon"
-            className="flex-shrink-0"
+            className="flex-shrink-0 bg-transparent border-gray-700 hover:bg-gray-700 text-gray-400 hover:text-white"
           >
             <Menu className="h-5 w-5" />
           </Button>
           <Button
             onClick={() => router.push("/workspace/explore")}
             variant="ghost"
-            className="text-gray-600 hover:text-purple-600 hover:bg-purple-50 text-sm px-3"
+            className="text-gray-400 hover:text-purple-300 hover:bg-gray-700 text-sm px-3"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
             <span className="hidden sm:inline">Back to Explore</span>
@@ -106,22 +106,22 @@ export default function ChapterContent({ courseInfo, refreshData }) {
         <Button
           onClick={() => router.push("/workspace/explore")}
           variant="ghost"
-          className="hidden lg:flex mb-6 text-gray-600 hover:text-purple-600 hover:bg-purple-50 cursor-pointer"
+          className="hidden lg:flex mb-6 text-gray-400 hover:text-purple-300 hover:bg-gray-700 cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Explore Courses
         </Button>
 
         {/* Chapter Header */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-gray-200">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-gray-700/50">
           <div className="flex-1">
             {chapterTitle && (
-              <h1 className="font-bold text-2xl sm:text-3xl text-gray-900 mb-2">
+              <h1 className="font-bold text-2xl sm:text-3xl bg-gradient-to-r from-purple-600 via-pink-600 to-purple-700 bg-clip-text text-transparent mb-2">
                 Chapter {(selectedChapterIndex ?? 0) + 1}: {chapterTitle}
               </h1>
             )}
             {isCompleted && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 rounded-full text-sm font-medium">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-900/30 text-green-400 rounded-full text-sm font-medium">
                 <Check className="h-4 w-4" />
                 Completed
               </div>
@@ -163,8 +163,8 @@ export default function ChapterContent({ courseInfo, refreshData }) {
         {!!youtubeVideos?.length && (
           <div className="mb-8 sm:mb-10">
             <div className="flex items-center gap-2 mb-4">
-              <PlayCircle className="h-5 w-5 text-purple-600" />
-              <h2 className="font-bold text-lg sm:text-xl text-gray-900">
+              <PlayCircle className="h-5 w-5 text-purple-400" />
+              <h2 className="font-bold text-lg sm:text-xl text-white">
                 Related Videos
               </h2>
             </div>
@@ -172,9 +172,9 @@ export default function ChapterContent({ courseInfo, refreshData }) {
               {youtubeVideos.slice(0, 3).map((video, index) => (
                 <div
                   key={video?.videoId || index}
-                  className="space-y-3 bg-gray-50 rounded-lg overflow-hidden border border-gray-200 hover:border-purple-300 transition-colors duration-200"
+                  className="space-y-3 bg-gray-900 rounded-lg overflow-hidden border border-gray-700/50 hover:border-purple-500/30 transition-colors duration-200"
                 >
-                  <div className="aspect-video bg-gray-200">
+                  <div className="aspect-video bg-black">
                     <YouTube
                       videoId={video?.videoId}
                       opts={{ height: "100%", width: "100%" }}
@@ -182,7 +182,7 @@ export default function ChapterContent({ courseInfo, refreshData }) {
                     />
                   </div>
                   {video?.title && (
-                    <p className="text-xs sm:text-sm text-gray-700 px-3 pb-3 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-gray-400 px-3 pb-3 line-clamp-2">
                       {video.title}
                     </p>
                   )}
@@ -197,14 +197,14 @@ export default function ChapterContent({ courseInfo, refreshData }) {
           {topics?.map((topic, index) => (
             <div
               key={index}
-              className="bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-6 hover:border-gray-300 transition-colors duration-200"
+              className="bg-gray-900 border border-gray-700/50 rounded-xl p-4 sm:p-6 hover:border-gray-700 transition-colors duration-200"
             >
-              <h2 className="font-bold text-xl sm:text-2xl text-purple-700 mb-3 sm:mb-4">
+              <h2 className="font-bold text-xl sm:text-2xl text-purple-400 mb-3 sm:mb-4">
                 {topic?.topic}
               </h2>
               <div
                 dangerouslySetInnerHTML={{ __html: topic?.content }}
-                className="prose prose-sm sm:prose prose-slate max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-purple-600 prose-strong:text-gray-900 prose-ul:text-gray-700 prose-ol:text-gray-700"
+                className="prose prose-sm sm:prose prose-invert max-w-none prose-headings:text-white prose-p:text-gray-300 prose-p:leading-relaxed prose-a:text-purple-400 prose-strong:text-white prose-ul:text-gray-300 prose-ol:text-gray-300"
                 style={{
                   lineHeight: "1.8",
                 }}

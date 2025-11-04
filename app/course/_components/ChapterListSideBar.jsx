@@ -33,7 +33,7 @@ export default function ChapterListSideBar({ courseInfo }) {
       {/* Overlay for mobile */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/70 z-40 lg:hidden" // Darker overlay
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -43,7 +43,7 @@ export default function ChapterListSideBar({ courseInfo }) {
         className={`
           fixed lg:static inset-y-0 left-0 z-50
           w-80 sm:w-96 lg:w-80
-          bg-gray-50 border-r border-gray-200 
+          bg-gradient-to-b from-gray-900 to-gray-800 border-r border-gray-700/50 
           overflow-y-auto
           transform transition-transform duration-300 ease-in-out
           ${
@@ -53,26 +53,28 @@ export default function ChapterListSideBar({ courseInfo }) {
           }
         `}
       >
-        <div className="sticky top-0 bg-white border-b border-gray-200 p-4 sm:p-5 z-10">
+        {/* Header: Styled like AppSidebar's header */}
+        <div className="sticky top-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border-b border-gray-700/50 p-4 sm:p-5 z-10">
           <div className="flex items-center justify-between">
             <div className="flex-1">
-              <h2 className="font-bold text-lg sm:text-xl text-gray-800">
+              <h2 className="font-bold text-lg sm:text-xl text-white">
                 Course Content
               </h2>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+              <p className="text-xs sm:text-sm text-gray-400 mt-1">
                 {completedChapters.length} of {courseContent?.length} completed
               </p>
             </div>
             <button
               onClick={() => setIsSidebarOpen(false)}
-              className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="lg:hidden p-2 hover:bg-gray-700 rounded-lg transition-colors"
             >
-              <X className="h-5 w-5 text-gray-600" />
+              <X className="h-5 w-5 text-gray-400 hover:text-white" />
             </button>
           </div>
         </div>
 
-        <div className="p-3 sm:p-4">
+        {/* Content: Styled like AppSidebar's content area */}
+        <div className="px-3 py-4">
           <Accordion
             type="single"
             collapsible
@@ -88,21 +90,31 @@ export default function ChapterListSideBar({ courseInfo }) {
                   value={chapter?.courseData?.chapterName}
                   className="border-none mb-2"
                 >
+                  {/* Trigger: Styled like AppSidebar's menu buttons */}
                   <AccordionTrigger
                     onClick={() => handleChapterSelect(index)}
-                    className={`text-left font-medium rounded-lg px-3 sm:px-4 py-3 transition-all duration-200 hover:no-underline ${
+                    className={`text-left font-medium rounded-lg px-4 py-3 text-[15px] transition-all duration-200 hover:no-underline w-full ${
                       isSelected
-                        ? "bg-purple-50 text-purple-700 border border-purple-200 shadow-sm"
+                        ? "bg-gradient-to-r from-purple-600/20 to-pink-600/20 text-purple-300 border hover:text-white border-purple-500/30 shadow-lg shadow-purple-500/10"
                         : isCompleted
-                        ? "bg-green-50 text-green-700 hover:bg-green-100"
-                        : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+                        ? "text-green-400 hover:bg-green-600/10 hover:text-green-300 hover:border hover:border-green-500/20"
+                        : "text-gray-400 hover:bg-purple-600/10 hover:text-white hover:shadow-md hover:shadow-purple-500/20 hover:border hover:border-purple-500/20"
                     }`}
                   >
-                    <div className="flex items-center gap-2 sm:gap-3 w-full">
+                    {/* Icon and Text: Styled like AppSidebar's */}
+                    <div className="flex items-center gap-3 w-full">
                       {isCompleted ? (
-                        <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 flex-shrink-0" />
+                        <CheckCircle2
+                          className={`h-5 w-5 flex-shrink-0 ${
+                            isSelected ? "text-purple-300" : "text-green-500"
+                          }`}
+                        />
                       ) : (
-                        <Circle className="h-4 w-4 sm:h-5 sm:w-5 text-gray-400 flex-shrink-0" />
+                        <Circle
+                          className={`h-5 w-5 flex-shrink-0 ${
+                            isSelected ? "text-purple-300" : "text-gray-500"
+                          }`}
+                        />
                       )}
                       <span className="text-xs sm:text-sm flex-1">
                         <span className="font-semibold">{index + 1}.</span>{" "}
@@ -110,15 +122,17 @@ export default function ChapterListSideBar({ courseInfo }) {
                       </span>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="px-3 sm:px-4 pb-2">
-                    <div className="ml-6 sm:ml-8 mt-2 space-y-1 border-l-2 border-gray-200 pl-3 sm:pl-4">
+                  
+                  {/* Content: Styled for dark mode */}
+                  <AccordionContent className="px-3 sm:px-4 pt-2 pb-0">
+                    <div className="ml-8 space-y-1 border-l-2 border-gray-700 pl-4">
                       {chapter?.courseData?.topics?.map((topic, topicIndex) => (
                         <div
                           key={topicIndex}
                           className={`p-2 rounded text-xs sm:text-sm transition-colors duration-150 ${
                             isCompleted
-                              ? "text-green-600 bg-green-50/50"
-                              : "text-gray-600 hover:bg-gray-50"
+                              ? "text-green-400 bg-green-900/20"
+                              : "text-gray-400 hover:bg-gray-700/50 hover:text-gray-300"
                           }`}
                         >
                           {topic?.topic}
